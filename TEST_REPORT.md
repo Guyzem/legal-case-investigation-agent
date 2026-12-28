@@ -1,0 +1,46 @@
+# Test & Eval Report — Assignment Review
+
+## Scope
+This report records checks performed on the repository documentation in branch `feature/agentic-engineering-assignment`. It does not claim that the agent was re-run or that the target application was tested.
+
+## Documentation checks
+
+| Check | Result |
+|---|---|
+| Eval E01 defined | PASS |
+| Eval E02 defined | PASS |
+| Eval E03 defined | PASS |
+| Eval E04 defined | PASS |
+| Eval E05 defined | PASS |
+| Eval E06 defined | PASS |
+| Eval E07 defined | PASS |
+| Eval E08 defined | PASS |
+| Eval E09 defined | PASS |
+| Eval E10 defined | PASS |
+| All Eval cases explicitly marked Planned | PASS |
+| Eval document says cases are not yet executed | PASS |
+| Practice requires testing and evidence | PASS |
+| Prior run records one synthetic case | PASS |
+| Prior run explicitly lists untested behaviors | PASS |
+| POC documentation discrepancy detected | PASS |
+
+**Result:** 16/16 documentation checks passed.
+
+## Existing agent-run evidence
+`RUN_RESULTS.md` reports one completed run on one synthetic case containing 30 documents. It reports 42 citations checked and a preliminary external evaluation. The report itself states that this was one run only and that several behaviors were not tested. These figures are recorded as reported evidence; this repository review did not independently reproduce them.
+
+## Agent Evals
+`EVALS.md` defines ten repeatable scenarios (E01–E10). All remain **Planned**. They were not executed as part of this repository documentation review.
+
+## Not tested in this review
+- No live Managed Agent session was launched.
+- No prompt or model change was made.
+- No automated code/unit/integration/E2E test suite was run; the repository root contains project documentation and configuration files, not an application test harness.
+- No real client data was used.
+- No deployment was attempted (out of scope for this assignment).
+
+## Important open issue
+The repository's documents do not yet tell one consistent story about the POC status: `README.md` describes the project as specification-only; `AGENT_CONFIG.md` and `RUN_RESULTS.md` describe a configured agent and a completed run; `Architecture.md` describes major components as planned only. GitHub Issue #1 tracks reconciliation against platform evidence.
+
+## Conclusion
+The documentation structure for Test & Evals is in place, and the documentation checks above passed. The agent's ten Evals have **not** passed or failed; they remain unexecuted. The next meaningful quality step is to reconcile the POC status and execute the Evals against a controlled synthetic dataset, recording raw outputs and grading evidence.
