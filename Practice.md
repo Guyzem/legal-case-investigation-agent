@@ -1,24 +1,50 @@
-# How we work on this project
+# Practice — 8-step development workflow
 
-## Before every change
-1. Read `SPEC.md` and the relevant design documents.
-2. Confirm that the request fits the documented scope. If it conflicts with the SPEC, stop and explain the conflict.
-3. Write a short plan (3–5 steps) and wait for approval before making changes.
-4. Create or use a dedicated Git branch. Do not work directly on `main`.
+כל שינוי בפרויקט מתבצע לפי שמונת השלבים הבאים. המטרה היא לעבוד בצורה מבוקרת, כך שאפשר יהיה להבין מה השתנה, למה, ואיך בדקנו אותו.
 
-## While making a change
-5. Make only the changes in the approved plan. Do not silently add features or rewrite unrelated documents.
-6. For documentation changes, check that claims are supported by project evidence and clearly label items as planned, configured, executed, or independently verified.
-7. Never add real client documents, personal data, API keys, passwords, or other secrets to the repository.
+## 1. Read the issue
+- קוראים את ה-Issue ואת ה-`SPEC.md`.
+- קוראים את מסמכי התכנון הרלוונטיים.
+- בודקים שהבקשה נמצאת בתחום הפרויקט. אם יש סתירה ל-SPEC, עוצרים ומציפים אותה.
 
-## Before finishing
-8. Run the relevant checks. For documentation-only changes, check links, consistency, terminology, and whether claims match the source files. For code changes, run the automated tests and add a test for the new behavior.
-9. Update documentation and record any tests that were not run.
-10. Commit one coherent request at a time, with a message explaining what changed and why.
-11. Open a Pull Request for review. Do not merge to `main` without explicit approval.
+## 2. Plan and approval
+- כותבים תוכנית קצרה של 3–5 צעדים.
+- מציינים אילו קבצים צפויים להשתנות ואיך נבדוק את התוצאה.
+- ממתינים לאישור לפני שינוי בקבצים.
 
-## Bugs or issues outside the request
-Open a GitHub Issue with reproduction steps and expected/actual behavior. Do not fix unrelated problems silently.
+## 3. Branch
+- עובדים ב-Branch ייעודי למשימה.
+- לא עובדים ישירות על `main`.
+- לא מערבבים כמה משימות לא קשורות באותו Branch.
 
-## Evidence rule
-A successful response in chat is not proof that the system works. Report the actual command output, test result, or platform evidence. If a check was not performed, say so.
+## 4. Build
+- מבצעים רק את השינויים שאושרו.
+- שומרים על ההיקף ועל המבנה הקיים.
+- לא מכניסים מסמכי לקוחות, מידע אישי, API keys, סיסמאות או Secrets ל-Git.
+
+## 5. Test
+- מריצים בדיקות רלוונטיות לשינוי.
+- בקוד: מוסיפים/מריצים בדיקות אוטומטיות מתאימות.
+- במסמכים ובתצורה: בודקים קישורים, עקביות, שדות חובה והתאמה למקורות.
+- מתעדים בדיקות שלא ניתן היה להריץ. לא מציגים בדיקת מסמכים כאילו הייתה בדיקת Agent.
+
+## 6. Docs
+- מעדכנים README ומסמכי תכנון/הפעלה כשצריך.
+- מסמנים בבירור מה מתוכנן, מה הוגדר, מה הורץ ומה אומת עצמאית.
+- מתעדים מגבלות, תוצאות וסיבת עצירה.
+
+## 7. Commit
+- יוצרים Commit אחד לכל יחידת שינוי הגיונית.
+- כותבים הודעה שמסבירה מה השתנה ולמה.
+- בודקים שה-Commit נמצא ב-Branch הנכון.
+
+## 8. Pull Request
+- פותחים PR עם סיכום, היקף, בדיקות ותוצאות.
+- מבקשים Review ומתקנים לפי הצורך.
+- לא ממזגים ל-`main` ללא אישור מפורש.
+
+## עבודה על תקלות מחוץ להיקף
+פותחים GitHub Issue עם צעדי שחזור, תוצאה צפויה ותוצאה בפועל. לא מתקנים בעיות לא קשורות בשקט.
+
+## כלל ראיות
+תשובה מוצלחת בצ'אט אינה הוכחה שהמערכת עובדת. מדווחים על פלט פקודה, תוצאת בדיקה או ראיה מהפלטפורמה. אם בדיקה לא בוצעה, אומרים זאת במפורש.
