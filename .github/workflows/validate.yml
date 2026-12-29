@@ -26,3 +26,5 @@ jobs:
           python-version: '3.12'
       - name: Run static project checks
         run: python tests/validate_project.py
+      - name: Test E01 citation grader (synthetic fixtures only)
+        run: python evals/E01/grade.py --self-test
