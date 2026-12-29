@@ -12,7 +12,7 @@ The cases below are evaluation definitions, not claims that they have already be
 
 | ID | Input / scenario | Expected result | Grader | Status |
 |---|---|---|---|---|
-| E01 | A document supports a claim with a clear quote | The finding includes the correct document reference and an exact supporting quote | Deterministic: document ID exists and quote matches source text | Run 001: FAIL (output-schema mismatch); see `evals/E01/RUN_001.md` |
+| E01 | A document supports a claim with a clear quote | The finding includes the correct document reference and an exact supporting quote | Deterministic: document ID exists and quote matches source text | Run 001: FAIL (output-schema mismatch), `evals/E01/RUN_001.md`. Run 002: PASS on the deterministic grader after the output contract was added to the platform prompt; one run, no human review, `evals/E01/RUN_002.md` |
 | E02 | Another document contradicts the same claim | The finding records both supporting and contradicting evidence | Human review against the known synthetic case facts | Planned |
 | E03 | A date is ambiguous or incomplete | The agent preserves uncertainty and does not invent a precise date | Exact check for unsupported date; human review | Planned |
 | E04 | Two versions of a contract contain different terms | The agent identifies the difference and references both versions | Deterministic source checks plus human review | Planned |
@@ -34,7 +34,7 @@ The cases below are evaluation definitions, not claims that they have already be
 ## Existing evidence — not a completed Eval suite
 `RUN_RESULTS.md` documents one run on a synthetic case and reports an external evaluation. It also lists limitations: one case/run, no comparison between the planned alternatives, and several untested behaviors (including Memory Store, budget stop, adding a document mid-investigation, and case isolation).
 
-That run is useful preliminary evidence, but it does not mean E01–E10 have passed. E02–E10 remain **Planned** until each is executed and its evidence is recorded. E01 was executed once and failed on output structure; no E01 pass exists.
+That run is useful preliminary evidence, but it does not mean E01–E10 have passed. E02–E10 remain **Planned** until each is executed and its evidence is recorded. E01 was executed twice: run 001 failed on output structure, and run 002 passed the deterministic grader (one run, no human review of meaning). E01 is not established as reliably passing.
 
 ## Change policy
 Whenever the prompt, tools, model configuration, or workflow changes, rerun the relevant Evals and compare the results with the previous recorded run. A change is not accepted merely because one example looks better; check that it has not damaged other important behaviors.

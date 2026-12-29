@@ -1,6 +1,6 @@
 # Output contract — next POC version (planned)
 
-**Status: PLANNED. Not configured on the platform and not executed.** No agent version using this contract exists, and no run has been graded against it.
+**Status: configured (reported by the project owner) and executed once.** The owner added the contract to the platform prompt; the agent version number was not recorded or verified. Run 002 was graded against it and passed the deterministic E01 grader (`evals/E01/RUN_002.md`). One run only.
 
 This file defines an explicit output contract for the *next* POC agent version. It does not replace or edit:
 - `SPEC.md` §5 (unchanged; it remains the product-level specification).
@@ -27,9 +27,10 @@ The current system prompt names the output files but not their columns. In E01 r
 Rules: column names and order are exact; `role_of_quote` takes only the listed English values; extra columns are not allowed in this version.
 
 ## Not defined here
+Unique `finding_id` per row is not required (run 002 repeated IDs, one row per quote).
 `inventory.csv`, `timeline.csv`, `report.md` and `run_log.json` keep the shapes described in `AGENT_CONFIG.md` §9 for now. Aligning them is a separate task.
 
-## Planned prompt addition (not applied)
+## Prompt addition (proposed text; the exact text applied on the platform is not stored in this repository)
 > `evidence.csv` must have exactly these columns, in this order: finding_id, finding_title, doc_id, exact_quote, role_of_quote, contradicting_evidence, uncertainty, review_status. `role_of_quote` must be one of: supporting, contradicting, context. `exact_quote` must be copied verbatim from the source document.
 
-Applying this to the platform requires a new agent version, which needs separate approval, and E01 must then be re-run and recorded as a new run.
+Any further prompt change must be recorded with its agent version and followed by a new E01 run.

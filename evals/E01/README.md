@@ -1,6 +1,6 @@
 # E01 — Exact supporting quotation
 
-Status: Executed once (run 001) — FAIL due to an output-schema mismatch; see `RUN_001.md`. No passing run exists yet.
+Status: Run 001 — FAIL (output-schema mismatch), see `RUN_001.md`. Run 002 — PASS on the deterministic grader only, see `RUN_002.md`. Single run; no human review of meaning.
 
 ## Run
 1. Upload ONLY `input/D01.md` to a fresh session of the documented agent, with its normal system prompt; do not attach this README or the grader.
