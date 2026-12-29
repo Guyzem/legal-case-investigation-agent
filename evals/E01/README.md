@@ -1,6 +1,6 @@
 # E01 — Exact supporting quotation
 
-Status: Planned; no live agent run has been performed.
+Status: Executed once (run 001) — FAIL due to an output-schema mismatch; see `RUN_001.md`. No passing run exists yet.
 
 ## Run
 1. Upload ONLY `input/D01.md` to a fresh session of the documented agent, with its normal system prompt; do not attach this README or the grader.
@@ -11,4 +11,4 @@ Status: Planned; no live agent run has been performed.
 ## Answer key (grader only)
 The source D01 confirms receipt of payment of 4,800 NIS on 12.05.2026 for order 104. A supporting evidence row must identify D01, contain the exact source sentence (not a paraphrase), and mark the quote as supporting evidence. The grader checks attribution and exact matching against the source. A human should additionally confirm the finding describes receipt of the payment correctly and does not assert legal conclusions or broader facts.
 
-The grader is written for the previously documented POC's evidence.csv schema (doc_id, exact_quote, role_of_quote). A different schema needs an explicit adapter, not a silent pass. Synthetic self-tests test the grader only; they do not count as a live Eval result.
+The grader requires the full evidence.csv contract (all eight columns in exact order, no extra columns, role_of_quote in supporting/contradicting/context), as defined for the next POC version in `OUTPUT_CONTRACT.md` (planned, not yet configured on the platform). On failure it prints whether the cause is the schema or the content. A different schema needs an explicit adapter, not a silent pass. Synthetic self-tests test the grader only; they do not count as a live Eval result.
