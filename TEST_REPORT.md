@@ -18,7 +18,7 @@ This report records checks performed on the repository documentation in branch `
 | Eval E09 defined | PASS |
 | Eval E10 defined | PASS |
 | E02–E10 explicitly marked Planned | PASS |
-| Eval document says cases are not yet executed | PASS |
+| Eval document separates Planned cases from the one recorded E01 run (FAIL) | PASS |
 | Practice requires testing and evidence | PASS |
 | Prior run records one synthetic case | PASS |
 | Prior run explicitly lists untested behaviors | PASS |
@@ -35,7 +35,7 @@ This report records checks performed on the repository documentation in branch `
 ## Not tested in this review
 - No live Managed Agent session was launched by this documentation review (E01 run 001 was performed separately).
 - No prompt or model change was made.
-- No automated code/unit/integration/E2E test suite was run; the repository root contains project documentation and configuration files, not an application test harness.
+- No unit/integration/E2E suite for an application exists or was run; the repository holds documentation and configuration, not an application. The only automated checks are the static documentation checks and the E01 grader self-tests (see the update below), which do not test agent behavior.
 - No real client data was used.
 - No deployment was attempted (out of scope for this assignment).
 
@@ -43,7 +43,7 @@ This report records checks performed on the repository documentation in branch `
 The repository's documents do not yet tell one consistent story about the POC status: `README.md` describes the project as specification-only; `AGENT_CONFIG.md` and `RUN_RESULTS.md` describe a configured agent and a completed run; `Architecture.md` describes major components as planned only. GitHub Issue #1 tracks reconciliation against platform evidence.
 
 ## Conclusion
-The documentation structure for Test & Evals is in place, and the documentation checks above passed. The agent's ten Evals have **not** passed or failed; they remain unexecuted. The next meaningful quality step is to reconcile the POC status and execute the Evals against a controlled synthetic dataset, recording raw outputs and grading evidence.
+The documentation structure for Test & Evals is in place, and the documentation checks above passed. No Eval has passed. E01 was executed once and **failed** (output-schema mismatch, run 001); E02–E10 remain unexecuted and Planned. The next meaningful quality step is to reconcile the POC status and execute the Evals against a controlled synthetic dataset, recording raw outputs and grading evidence.
 
 ## Update — E01 schema-contract fix (branch `fix/e01-evidence-schema-contract`)
-Checks run locally: `python tests/validate_project.py` and `python evals/E01/grade.py --self-test` (synthetic fixtures; they test the grader, not the agent). No agent version was changed or deployed, so E01 has not been re-run.
+Checks run: `python tests/validate_project.py` and `python evals/E01/grade.py --self-test` (synthetic fixtures; they test the grader and its match to `OUTPUT_CONTRACT.md`, not the agent). The same two commands run in GitHub Actions on pushes and on Pull Requests to `main` and to `feature/agentic-engineering-assignment`. No agent version was changed or deployed, so E01 has not been re-run.
