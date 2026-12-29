@@ -40,7 +40,7 @@ This report records checks performed on the repository documentation in branch `
 - No deployment was attempted (out of scope for this assignment).
 
 ## Important open issue
-The repository's documents do not yet tell one consistent story about the POC status: `README.md` describes the project as specification-only; `AGENT_CONFIG.md` and `RUN_RESULTS.md` describe a configured agent and a completed run; `Architecture.md` describes major components as planned only. GitHub Issue #1 tracks reconciliation against platform evidence.
+The earlier documentation had inconsistent POC status descriptions. README, Architecture, and Place now distinguish the existing Managed Agents POC from the planned full application. E01 logs and downloaded output support the recorded runs; the exact current agent version and complete configuration remain unverified. GitHub Issue #1 remains open for full reconciliation.
 
 ## Conclusion
 The documentation structure for Test & Evals is in place, and the documentation checks above passed. E01 failed on run 001 (output-schema mismatch) and passed the deterministic grader on run 002; this is a single passing run, not a reliability result. E02–E10 remain unexecuted and Planned. The next meaningful quality step is to reconcile the POC status and execute the Evals against a controlled synthetic dataset, recording raw outputs and grading evidence.
