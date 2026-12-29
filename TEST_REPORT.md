@@ -17,7 +17,7 @@ This report records checks performed on the repository documentation in branch `
 | Eval E08 defined | PASS |
 | Eval E09 defined | PASS |
 | Eval E10 defined | PASS |
-| All Eval cases explicitly marked Planned | PASS |
+| E02–E10 explicitly marked Planned | PASS |
 | Eval document says cases are not yet executed | PASS |
 | Practice requires testing and evidence | PASS |
 | Prior run records one synthetic case | PASS |
@@ -30,10 +30,10 @@ This report records checks performed on the repository documentation in branch `
 `RUN_RESULTS.md` reports one completed run on one synthetic case containing 30 documents. It reports 42 citations checked and a preliminary external evaluation. The report itself states that this was one run only and that several behaviors were not tested. These figures are recorded as reported evidence; this repository review did not independently reproduce them.
 
 ## Agent Evals
-`EVALS.md` defines ten repeatable scenarios (E01–E10). All remain **Planned**. They were not executed as part of this repository documentation review.
+`EVALS.md` defines ten repeatable scenarios (E01–E10). E02–E10 remain **Planned**. E01 was run once against the agent (run 001) and recorded as **FAIL** because the output structure did not match the grader; see `evals/E01/RUN_001.md`. The raw CSV was not available, so the grader was not executed on it.
 
 ## Not tested in this review
-- No live Managed Agent session was launched.
+- No live Managed Agent session was launched by this documentation review (E01 run 001 was performed separately).
 - No prompt or model change was made.
 - No automated code/unit/integration/E2E test suite was run; the repository root contains project documentation and configuration files, not an application test harness.
 - No real client data was used.
@@ -44,3 +44,6 @@ The repository's documents do not yet tell one consistent story about the POC st
 
 ## Conclusion
 The documentation structure for Test & Evals is in place, and the documentation checks above passed. The agent's ten Evals have **not** passed or failed; they remain unexecuted. The next meaningful quality step is to reconcile the POC status and execute the Evals against a controlled synthetic dataset, recording raw outputs and grading evidence.
+
+## Update — E01 schema-contract fix (branch `fix/e01-evidence-schema-contract`)
+Checks run locally: `python tests/validate_project.py` and `python evals/E01/grade.py --self-test` (synthetic fixtures; they test the grader, not the agent). No agent version was changed or deployed, so E01 has not been re-run.
